@@ -16,6 +16,7 @@ from AxiomMuzic import userbot as us, app
 from pyrogram import filters
 from pyrogram.types import Message
 from AxiomMuzic.misc import SUDOERS
+from AxiomMuzic.logging import LOGGER
 from config import BANNED_USERS, OWNER_ID
 
 
@@ -48,7 +49,7 @@ async def set_pfp(_, message: Message):
         await ubot.delete_profile_photos(pfp[0].file_id)
         return await message.reply_text( "𝙎𝙪𝙘𝙘𝙚𝙨𝙨𝙛𝙪𝙡𝙡𝙮 𝘿𝙚𝙡𝙚𝙩𝙚𝙙 𝘼𝙨𝙨𝙞𝙨𝙩𝙖𝙣𝙩'𝙨 𝙋𝙧𝙤𝙛𝙞𝙡𝙚 𝙋𝙞𝙘." )
     except Exception as ex:
-        LOGGER.error(ex)
+        LOGGER(__name__).error(ex)
         await message.reply_text("𝙁𝙖𝙞𝙡𝙚𝙙 𝙏𝙤 𝘿𝙚𝙡𝙚𝙩𝙚 𝘼𝙨𝙨𝙞𝙨𝙩𝙖𝙣𝙩'𝙨 𝙋𝙧𝙤𝙛𝙞𝙡𝙚 𝙋𝙞𝙘.")
 
 

@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from typing import Union
 from ntgcalls import ConnectionNotFound, TelegramServerError
 from pyrogram import Client
-from pyrogram.types import InlineKeyboardMarkup
+from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from pytgcalls import PyTgCalls, exceptions, types
 from pytgcalls.pytgcalls_session import PyTgCallsSession
 import config
@@ -34,6 +34,7 @@ from AxiomMuzic.utils.formatters import check_duration, seconds_to_min, speed_co
 from AxiomMuzic.utils.inline.play import stream_markup
 from AxiomMuzic.utils.stream.autoclear import auto_clean
 from AxiomMuzic.utils.stream.autoplay import maybe_refetch_autoplay, queue_autoplay_tracks
+from AxiomMuzic.utils.stream.queue import put_queue
 from AxiomMuzic.utils.thumbnails import get_thumb as gen_thumb
 from strings import get_string
 
@@ -335,7 +336,10 @@ class Call(PyTgCalls):
             await add_active_video_chat(chat_id)
         if await is_autoend():
             counter[chat_id] = {}
-            users = len(await assistant.get_participants(chat_id))
+            try:
+                users = len(await assistant.get_participants(chat_id))
+            except Exception:
+                users = 0
             autoend[chat_id] = datetime.now() + timedelta(minutes=1)
 
     async def _queue_autoplay_track(self, chat_id: int, last_track: dict, _):
@@ -421,6 +425,8 @@ class Call(PyTgCalls):
 
     async def change_stream(self, client: PyTgCalls, chat_id: int):
         await delete_old_message(chat_id)
+        # "_" must exist before the autoplay / end-of-queue code below uses it
+        _ = get_string(await get_lang(chat_id))
         check = db.get(chat_id)
         popped = None
         loop = await get_loop(chat_id)
@@ -451,8 +457,8 @@ class Call(PyTgCalls):
                                 ],
                                 [
                                     InlineKeyboardButton(
-                                        text=_["⌯ єᴠєʟᴏᴘєꝛ ⌯"],
-                                        user_id=config.OWNER_USERNAME,
+                                        text="⌯ ᴅєᴠєʟᴏᴘєʀ ⌯",
+                                        url=f"https://t.me/{config.OWNER_USERNAME}",
                                     ),
                                 ],
                             ]
@@ -486,7 +492,7 @@ class Call(PyTgCalls):
                                 ),
                             ],
                             [
-                                InlineKeyboardButton(text=_["⌯ єᴠєʟᴏᴘєꝛ ⌯"], user_id=config.OWNER_USERNAME
+                                InlineKeyboardButton(text="⌯ ᴅєᴠєʟᴏᴘєʀ ⌯", url=f"https://t.me/{config.OWNER_USERNAME}"
                                 ),
                             ]
                         ]
@@ -545,7 +551,7 @@ class Call(PyTgCalls):
                 )
 
             if thumb_enabled:
-                img = await get_thumb(videoid, user)
+                img = await gen_thumb(videoid, user_name=user)
             else:
                 img = config.STREAM_IMG_URL
 
@@ -594,7 +600,7 @@ class Call(PyTgCalls):
                 )
 
             if thumb_enabled:
-                img = await get_thumb(videoid, user)
+                img = await gen_thumb(videoid, user_name=user)
             else:
                 img = config.STREAM_IMG_URL
 
@@ -697,7 +703,7 @@ class Call(PyTgCalls):
 
             else:
                 if thumb_enabled:
-                    img = await get_thumb(videoid, user)
+                    img = await gen_thumb(videoid, user_name=user)
                 else:
                     img = config.STREAM_IMG_URL
 

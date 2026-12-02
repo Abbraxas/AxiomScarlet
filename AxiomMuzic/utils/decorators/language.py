@@ -11,7 +11,9 @@
 #
 # ❤️ Made with dedication and love by AxiomBots
 # -----------------------------------------------
+from AxiomMuzic import app
 from AxiomMuzic.misc import SUDOERS
+from config import SUPPORT_CHAT
 from AxiomMuzic.utils.database import get_lang, is_maintenance
 from strings import get_string
 

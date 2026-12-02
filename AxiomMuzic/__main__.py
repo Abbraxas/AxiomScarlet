@@ -21,12 +21,7 @@ from AxiomMuzic.misc import sudo
 from AxiomMuzic.plugins import ALL_MODULES
 from AxiomMuzic.utils.database import get_banned_users, get_gbanned
 
-# If your project has BANNED_USERS somewhere else,
-# import it from the correct file.
-try:
-    from AxiomMuzic import BANNED_USERS
-except Exception:
-    BANNED_USERS = set()
+from config import BANNED_USERS
 
 # ─────────────────────────────────────────────
 # Flask Health Server

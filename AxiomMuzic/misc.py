@@ -24,6 +24,10 @@ SUDOERS = filters.user([])
 HAPP = None
 _boot_ = time.time()
 
+# Shared in-memory queue store. Defined at module level so that
+# "from AxiomMuzic.misc import db" never depends on dbb() having run first.
+db = {}
+
 
 def is_heroku():
     return "heroku" in socket.getfqdn()
@@ -47,8 +51,7 @@ XCB = [
 
 
 def dbb():
-    global db
-    db = {}
+    db.clear()
     LOGGER(__name__).info(f"𝗗𝗔𝗧𝗔𝗕𝗔𝗦𝗘 𝗟𝗢𝗔𝗗 𝗕𝗔𝗕𝗬🍫........")
 
 
@@ -73,7 +76,7 @@ async def sudo():
 
 def heroku():
     global HAPP
-    if is_heroku:
+    if is_heroku():
         if config.HEROKU_API_KEY and config.HEROKU_APP_NAME:
             try:
                 Heroku = heroku3.from_key(config.HEROKU_API_KEY)

@@ -26,6 +26,7 @@ from pyrogram.types import (
 )
 
 from AxiomMuzic import app
+from AxiomMuzic.misc import SUDOERS
 from AxiomMuzic.utils.database import (
     add_nonadmin_chat,
     get_authuser,

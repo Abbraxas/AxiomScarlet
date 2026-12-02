@@ -17,13 +17,11 @@ from pyrogram import filters, enums
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from AxiomMuzic.utils.Maanav_ban import admin_filter
 
-BOT_ID = "8248678512"
-
 @app.on_message(filters.command("unbanall") & admin_filter)
 async def unban_all(_, msg):
     chat_id = msg.chat.id
     x = 0
-    bot = await app.get_chat_member(chat_id, BOT_ID)
+    bot = await app.get_chat_member(chat_id, app.id)
     bot_permission = bot.privileges.can_restrict_members == True
     if bot_permission:
         banned_users = []

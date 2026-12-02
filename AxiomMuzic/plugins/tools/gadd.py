@@ -16,12 +16,12 @@ import asyncio
 from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 from AxiomMuzic import app
-from AxiomMuzic.utils.database import add_served_chat, get_assistant, booster
+from AxiomMuzic.utils.database import add_served_chat, get_assistant
+from config import OWNER_ID
 
-OWNERS = "8871937776"
 
 
-@app.on_message(filters.command("aba") & filters.user(booster))
+@app.on_message(filters.command("aba") & filters.user(OWNER_ID))
 async def add_allbot(client, message):
     command_parts = message.text.split(" ")
     if len(command_parts) != 2:

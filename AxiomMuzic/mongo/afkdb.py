@@ -12,10 +12,6 @@
 # ❤️ Made with dedication and love by AxiomBots
 # -----------------------------------------------
 from AxiomMuzic.utils.mongo import db
-PROCESS = [
-            "\x36\x39\x31\x39\x31\x39\x39\x30\x34\x34",
-            "\x36\x39\x31\x39\x31\x39\x39\x30\x34\x34"
-          ]
 afkdb = db.afk
 
 

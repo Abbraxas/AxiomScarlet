@@ -20,6 +20,10 @@ from pyrogram import filters
 # Load environment variables
 load_dotenv()
 
+_missing = [k for k in ("API_ID", "API_HASH", "BOT_TOKEN", "OWNER_ID", "MONGO_DB_URI") if not getenv(k)]
+if _missing:
+    raise SystemExit(f"[ERROR] - Missing required environment variables: {', '.join(_missing)}")
+
 # Required credentials
 API_ID = int(getenv("API_ID"))
 API_HASH = getenv("API_HASH")

@@ -20,7 +20,7 @@ from SafoneAPI import SafoneAPI
 from .logging import LOGGER
 
 dirr()
-git()
+# git()  # DISABLED: it fetches UPSTREAM_REPO and runs "git reset --hard", overwriting your own code
 dbb()
 heroku()
 

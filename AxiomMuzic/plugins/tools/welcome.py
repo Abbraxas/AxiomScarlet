@@ -25,7 +25,6 @@ from pyrogram import Client, filters, enums
 from pyrogram.enums import ParseMode, ChatMemberStatus
 from AxiomMuzic.utils.database import add_served_chat, get_assistant, is_active_chat
 from AxiomMuzic.misc import SUDOERS
-from AxiomMuzic.mongo.afkdb import PROCESS
 from AxiomMuzic.utils.Maanav_ban import admin_filter
 
 LOGGER = getLogger(__name__)

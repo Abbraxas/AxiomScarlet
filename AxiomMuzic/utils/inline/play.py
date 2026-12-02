@@ -15,7 +15,7 @@ import random
 import asyncio
 import math
 import config
-from pyrogram.types import InlineKeyboardButton
+from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from AxiomMuzic.utils.formatters import time_to_seconds
 from AxiomMuzic import app
 from pyrogram.enums import ButtonStyle

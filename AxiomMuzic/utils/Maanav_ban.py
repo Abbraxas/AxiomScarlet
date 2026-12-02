@@ -12,6 +12,7 @@
 # ❤️ Made with dedication and love by AxiomBots
 # -----------------------------------------------
 from pyrogram import filters
+from AxiomMuzic.misc import SUDOERS
 from AxiomMuzic.utils.admin_check import admin_check
 
 USE_AS_BOT = True
@@ -19,8 +20,8 @@ USE_AS_BOT = True
 def f_sudo_filter(filt, client, message):
     return bool(
         (
-            (message.from_user and message.from_user.id in SUDO_USERS)
-            or (message.sender_chat and message.sender_chat.id in SUDO_USERS)
+            (message.from_user and message.from_user.id in SUDOERS)
+            or (message.sender_chat and message.sender_chat.id in SUDOERS)
         )
         and
         # t, lt, fl 2013
@@ -35,7 +36,7 @@ def onw_filter(filt, client, message):
     if USE_AS_BOT:
         return bool(
             True
-            and  # message.from_user.id in SUDO_USERS
+            and  # message.from_user.id in SUDOERS
             # t, lt, fl 2013
             not message.edit_date
         )
